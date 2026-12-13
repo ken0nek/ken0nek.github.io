@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Ken Tominaga — Writing</title>
+    <id>https://ken0nek.com/writing/</id>
+    <link rel="alternate" type="text/html" href="https://ken0nek.com/writing/"/>
+    <link rel="self" type="application/atom+xml" href="https://ken0nek.com/writing/feed.xml"/>
+    <updated>2026-12-12T12:00:00-08:00</updated>
+    <author>
+        <name>Ken Tominaga</name>
+        <uri>https://ken0nek.com/</uri>
+    </author>
+    <entry>
+        <title>The number that arrived as 1</title>
+        <id>https://ken0nek.com/writing/the-number-that-arrived-as-1/</id>
+        <link rel="alternate" type="text/html" href="https://ken0nek.com/writing/the-number-that-arrived-as-1/"/>
+        <published>2026-12-12T12:00:00-08:00</published>
+        <updated>2026-12-12T12:00:00-08:00</updated>
+        <summary>I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.</summary>
+        <content type="html">&lt;p&gt;I called a Swift function from JavaScript and gave it the number &lt;code&gt;4294967297&lt;/code&gt;. Swift received &lt;code&gt;1&lt;/code&gt;. There was no error and no crash.&lt;/p&gt;
+&lt;p&gt;This can happen in any Swift code that you move to the web. This article shows why it happens and what to change.&lt;/p&gt;
+&lt;h2&gt;How a number gets from JavaScript to Swift&lt;/h2&gt;
+&lt;p&gt;Swift code can run in a web browser. The compiler turns it into WebAssembly, a format that every modern browser can run. JavaScript on the page then calls your Swift functions.&lt;/p&gt;
+&lt;p&gt;Three names appear in the examples:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/swiftwasm/JavaScriptKit"&gt;JavaScriptKit&lt;/a&gt;&lt;/strong&gt; is an open source library that lets Swift and JavaScript work together.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;BridgeJS&lt;/strong&gt; is a tool inside JavaScriptKit. It writes the code that connects a Swift function to JavaScript, so you don't write it by hand. The project still calls it experimental.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;@JS&lt;/code&gt;&lt;/strong&gt; is the mark you put on a Swift function. It tells BridgeJS to make that function available to JavaScript.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This function returns the number it receives:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-swift"&gt;import JavaScriptKit
+
+@JS public func echo(_ value: Int) -&amp;gt; Int {
+    value
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;JavaScript can now call it. I leave out the setup code here:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-js"&gt;echo(7)          // returns 7
+echo(4294967297) // returns 1
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The first answer is correct. The second is not.&lt;/p&gt;
+&lt;h2&gt;How large an Int can be&lt;/h2&gt;
+&lt;p&gt;Swift stores an &lt;code&gt;Int&lt;/code&gt; in a fixed number of bits. More bits can hold a larger number. The size of &lt;code&gt;Int&lt;/code&gt; depends on where the code runs:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Where Swift runs&lt;/th&gt;
+&lt;th&gt;Size of &lt;code&gt;Int&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;Largest value&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;iPhone or Mac&lt;/td&gt;
+&lt;td&gt;64 bits&lt;/td&gt;
+&lt;td&gt;9,223,372,036,854,775,807&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Web browser&lt;/td&gt;
+&lt;td&gt;32 bits&lt;/td&gt;
+&lt;td&gt;2,147,483,647&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In a browser, an &lt;code&gt;Int&lt;/code&gt; stops at about 2.1 billion. On an iPhone, you will probably never reach the limit. In a browser, these common values pass it:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The time in milliseconds.&lt;/strong&gt; Today it is about 1,797,000,000,000.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The size of a large file.&lt;/strong&gt; 2,147,483,647 bytes is about 2.1 GB.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An ID from a server.&lt;/strong&gt; Many services use IDs with more than 10 digits.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Why 4294967297 becomes 1&lt;/h2&gt;
+&lt;p&gt;32 bits can store 4,294,967,296 different values. Half of them are negative, so the largest positive one is 2,147,483,647.&lt;/p&gt;
+&lt;p&gt;When JavaScript sends a larger number, the browser keeps only the lowest 32 bits and drops the rest. The result starts again from the other end:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;JavaScript sends&lt;/th&gt;
+&lt;th&gt;Swift receives&lt;/th&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;2147483647&lt;/td&gt;
+&lt;td&gt;2147483647&lt;/td&gt;
+&lt;td&gt;The largest value that fits&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2147483648&lt;/td&gt;
+&lt;td&gt;-2147483648&lt;/td&gt;
+&lt;td&gt;One more, and it becomes negative&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4294967296&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;All 4,294,967,296 values are used, so it is back at 0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4294967297&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;One more than that&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The browser also changes values that are not whole numbers. &lt;code&gt;1.9&lt;/code&gt; arrives as &lt;code&gt;1&lt;/code&gt;, and the text &lt;code&gt;"7"&lt;/code&gt; arrives as the number &lt;code&gt;7&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;This is not a bug in Swift or in JavaScriptKit. It is how the WebAssembly standard converts a JavaScript number.&lt;/p&gt;
+&lt;h2&gt;Why you may not notice&lt;/h2&gt;
+&lt;p&gt;Swift normally stops when a number gets too large. If you add 1 to the largest &lt;code&gt;Int&lt;/code&gt;, the app crashes, and you know that something is wrong.&lt;/p&gt;
+&lt;p&gt;Here, the number changes before your Swift code starts. Swift sees a normal &lt;code&gt;1&lt;/code&gt;, does its work, and returns an answer that looks fine.&lt;/p&gt;
+&lt;p&gt;Your tests may not find it. On your Mac, &lt;code&gt;Int&lt;/code&gt; has 64 bits, so the test passes. In a browser, the test passes too, unless it uses a number above 2,147,483,647.&lt;/p&gt;
+&lt;h2&gt;What to change&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Use &lt;code&gt;Int64&lt;/code&gt; for numbers that can be large.&lt;/strong&gt; &lt;code&gt;Int64&lt;/code&gt; has 64 bits everywhere, including in a browser:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-swift"&gt;@JS public func echo64(_ value: Int64) -&amp;gt; Int64 {
+    value
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;JavaScript sends it as a &lt;code&gt;BigInt&lt;/code&gt;, its type for large whole numbers. You write one with an &lt;code&gt;n&lt;/code&gt; at the end:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-js"&gt;echo64(4294967297n) // returns 4294967297n
+echo64(4294967297)  // throws a TypeError
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If someone forgets the &lt;code&gt;n&lt;/code&gt;, JavaScript throws an error, so the mistake is easy to see.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. Check the numbers that should stay small.&lt;/strong&gt; If you keep &lt;code&gt;Int&lt;/code&gt;, test the value before you call Swift:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-js"&gt;function checkInt(value) {
+  if (!Number.isInteger(value) || value &amp;lt; -2147483648 || value &amp;gt; 2147483647) {
+    throw new RangeError(`${value} does not fit in a Swift Int`)
+  }
+  return value
+}
+
+echo(checkInt(4294967297)) // throws a RangeError
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;I built a tool, &lt;a href="https://github.com/ken0nek/swiftstitch"&gt;SwiftStitch&lt;/a&gt;, that packages Swift code for the web and adds this check for you. The check has gaps. For example, it does not check an integer inside an enum or a dictionary yet. The tool lists the functions that it leaves unchecked.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. Add one test with a large number.&lt;/strong&gt; Run it on your Mac and in a browser, and compare the two answers. &lt;code&gt;4294967297&lt;/code&gt; is a good choice, because a wrong answer is easy to recognize. It is 1.&lt;/p&gt;
+&lt;h2&gt;Before you move your code&lt;/h2&gt;
+&lt;p&gt;Your Swift code can stay the same when it moves from an iPhone to a browser. The size of &lt;code&gt;Int&lt;/code&gt; does not, and neither the compiler nor the browser warns you.&lt;/p&gt;
+&lt;p&gt;So search your code for &lt;code&gt;Int&lt;/code&gt; before you move it. For each one that JavaScript can send, ask how large the number can get. If it can pass 2,147,483,647, change it to &lt;code&gt;Int64&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;To try this yourself, follow &lt;a href="https://swiftpackageindex.com/swiftwasm/JavaScriptKit/documentation/javascriptkit/setting-up-bridgejs"&gt;Setting up BridgeJS&lt;/a&gt; in the JavaScriptKit documentation, add the &lt;code&gt;echo&lt;/code&gt; function from this article, and call it with &lt;code&gt;4294967297&lt;/code&gt;.&lt;/p&gt;</content>
+    </entry>
+</feed>

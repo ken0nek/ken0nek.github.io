@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light dark">
+    <title>The number that arrived as 1 — Ken Tominaga</title>
+    <meta name="description" content="I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.">
+    <link rel="canonical" href="https://ken0nek.com/writing/the-number-that-arrived-as-1/">
+    <link rel="alternate" type="application/atom+xml" title="Ken Tominaga — Writing" href="/writing/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ken Tominaga">
+    <meta property="og:title" content="The number that arrived as 1">
+    <meta property="og:description" content="I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.">
+    <meta property="og:url" content="https://ken0nek.com/writing/the-number-that-arrived-as-1/">
+    <meta property="article:published_time" content="2026-12-12">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="The number that arrived as 1">
+    <meta name="twitter:description" content="I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "The number that arrived as 1",
+        "description": "I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.",
+        "datePublished": "2026-12-12",
+        "inLanguage": "en",
+        "url": "https://ken0nek.com/writing/the-number-that-arrived-as-1/",
+        "mainEntityOfPage": "https://ken0nek.com/writing/the-number-that-arrived-as-1/",
+        "author": {
+            "@type": "Person",
+            "name": "Ken Tominaga",
+            "url": "https://ken0nek.com/"
+        }
+    }
+    </script>
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131517" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Source Serif 4'; src: url(/assets/fonts/source-serif-4.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: 'Source Sans 3'; src: url(/assets/fonts/source-sans-3.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            color-scheme: light dark;
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --border: #d4d4d4;
+            --bg: #ffffff;
+            --accent: #2a5a8a;
+            --code-bg: #f4f4f2;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Source Sans 3', -apple-system, 'Helvetica Neue', sans-serif;
+            --gutter: clamp(20px, 4vw, 56px);
+            --wide: 1280px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f1efeb;
+                --text-secondary: #bdbfc2;
+                --border: #3a3e43;
+                --bg: #131517;
+                --accent: #8fbbe8;
+                --code-bg: #1d2023;
+            }
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font: 400 1.0625rem/1.6 var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        ::selection { background: var(--accent); color: var(--bg); }
+        :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+        h1, h2 { font-family: var(--serif); text-wrap: balance; }
+        p, li, td { text-wrap: pretty; }
+        code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+
+        .wrap { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
+
+        .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding-top: clamp(16px, 3vw, 36px); }
+        .top a { display: inline-flex; align-items: center; min-height: 44px; }
+        .top .name { font: 700 1.5rem/1.3 var(--serif); letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+        .top .name:hover { text-decoration: underline; }
+
+        h1 {
+            font-size: clamp(2.15rem, 5.4vw, 4.25rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em;
+            margin-block: clamp(26px, 4vw, 52px) clamp(24px, 3.4vw, 40px);
+        }
+        .date { color: var(--text-secondary); }
+
+        .article { padding-bottom: clamp(56px, 8vw, 104px); }
+        .prose { max-width: 32em; margin-top: 18px; font-size: 1.1875rem; line-height: 1.62; }
+        .prose > * + * { margin-top: 1.1em; }
+        .prose h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; margin-top: 1.9em; }
+        .prose h2 + * { margin-top: 0.7em; }
+        .prose ul { padding-left: 1.2em; }
+        .prose li + li { margin-top: 0.45em; }
+        .prose strong { font-weight: 600; }
+        .prose pre { overflow-x: auto; padding: 16px 20px; background: var(--code-bg); border-radius: 8px; line-height: 1.6; }
+        .prose pre code { font-size: 0.9375rem; overflow-wrap: normal; }
+        .prose .note { color: var(--text-secondary); }
+        .table { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+        th, td { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        tr > :last-child { padding-right: 0; }
+        th { font-weight: 600; vertical-align: bottom; }
+        .num { text-align: right; }
+        td.num { white-space: nowrap; }
+
+        @media (max-width: 599px) {
+            .prose { font-size: 1.125rem; }
+            .prose pre { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-radius: 0; }
+            .prose pre code { font-size: 0.8125rem; }
+            .prose pre:focus-visible { outline-offset: -3px; }
+            table { font-size: 1rem; }
+            th, td { padding-right: 14px; }
+        }
+
+        @media (min-width: 900px) {
+            .article .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; padding-top: 22px; border-top: 1px solid var(--border); }
+            .prose { margin-top: 0; max-width: none; }
+            .prose > * { max-width: 38rem; }
+            .prose pre { width: fit-content; min-width: min(38rem, 100%); max-width: 100%; }
+            th { white-space: nowrap; }
+            .article .date { padding-top: 3px; }
+        }
+
+        footer { border-top: 1px solid var(--border); padding-block: 24px 40px; color: var(--text-secondary); font-size: 0.9375rem; }
+        .contact { display: flex; flex-wrap: wrap; gap: 0 22px; }
+        .contact a, .contact span { display: inline-flex; align-items: center; min-height: 44px; }
+    </style>
+</head>
+<body>
+
+<header class="wrap">
+    <nav class="top" aria-label="Site">
+        <a class="name" href="/">Ken Tominaga</a>
+        <a href="/writing/">Writing</a>
+    </nav>
+</header>
+
+<main>
+    <article class="wrap article">
+        <h1>The number that arrived as 1</h1>
+        <div class="cols">
+            <p class="date"><time datetime="2026-12-12">December 12, 2026</time></p>
+            <div class="prose">
+<p>I called a Swift function from JavaScript and gave it the number <code>4294967297</code>. Swift received <code>1</code>. There was no error and no crash.</p>
+<p>This can happen in any Swift code that you move to the web. This article shows why it happens and what to change.</p>
+<h2>How a number gets from JavaScript to Swift</h2>
+<p>Swift code can run in a web browser. The compiler turns it into WebAssembly, a format that every modern browser can run. JavaScript on the page then calls your Swift functions.</p>
+<p>Three names appear in the examples:</p>
+<ul>
+<li><strong><a href="https://github.com/swiftwasm/JavaScriptKit">JavaScriptKit</a></strong> is an open source library that lets Swift and JavaScript work together.</li>
+<li><strong>BridgeJS</strong> is a tool inside JavaScriptKit. It writes the code that connects a Swift function to JavaScript, so you don't write it by hand. The project still calls it experimental.</li>
+<li><strong><code>@JS</code></strong> is the mark you put on a Swift function. It tells BridgeJS to make that function available to JavaScript.</li>
+</ul>
+<p>This function returns the number it receives:</p>
+<pre tabindex="0"><code class="language-swift">import JavaScriptKit
+
+@JS public func echo(_ value: Int) -&gt; Int {
+    value
+}</code></pre>
+<p>JavaScript can now call it. I leave out the setup code here:</p>
+<pre tabindex="0"><code class="language-js">echo(7)          <span class="note">// returns 7</span>
+echo(4294967297) <span class="note">// returns 1</span></code></pre>
+<p>The first answer is correct. The second is not.</p>
+<h2>How large an Int can be</h2>
+<p>Swift stores an <code>Int</code> in a fixed number of bits. More bits can hold a larger number. The size of <code>Int</code> depends on where the code runs:</p>
+<div class="table" role="region" aria-label="Table: Where Swift runs, Size of Int, Largest value" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Where Swift runs</th>
+<th>Size of <code>Int</code></th>
+<th class="num">Largest value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iPhone or Mac</td>
+<td>64 bits</td>
+<td class="num">9,223,372,036,854,775,807</td>
+</tr>
+<tr>
+<td>Web browser</td>
+<td>32 bits</td>
+<td class="num">2,147,483,647</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In a browser, an <code>Int</code> stops at about 2.1 billion. On an iPhone, you will probably never reach the limit. In a browser, these common values pass it:</p>
+<ul>
+<li><strong>The time in milliseconds.</strong> Today it is about 1,797,000,000,000.</li>
+<li><strong>The size of a large file.</strong> 2,147,483,647 bytes is about 2.1 GB.</li>
+<li><strong>An ID from a server.</strong> Many services use IDs with more than 10 digits.</li>
+</ul>
+<h2>Why 4294967297 becomes 1</h2>
+<p>32 bits can store 4,294,967,296 different values. Half of them are negative, so the largest positive one is 2,147,483,647.</p>
+<p>When JavaScript sends a larger number, the browser keeps only the lowest 32 bits and drops the rest. The result starts again from the other end:</p>
+<div class="table" role="region" aria-label="Table: JavaScript sends, Swift receives" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>JavaScript sends</th>
+<th class="num">Swift receives</th>
+<td></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2147483647</td>
+<td class="num">2147483647</td>
+<td>The largest value that fits</td>
+</tr>
+<tr>
+<td>2147483648</td>
+<td class="num">-2147483648</td>
+<td>One more, and it becomes negative</td>
+</tr>
+<tr>
+<td>4294967296</td>
+<td class="num">0</td>
+<td>All 4,294,967,296 values are used, so it is back at 0</td>
+</tr>
+<tr>
+<td>4294967297</td>
+<td class="num">1</td>
+<td>One more than that</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The browser also changes values that are not whole numbers. <code>1.9</code> arrives as <code>1</code>, and the text <code>"7"</code> arrives as the number <code>7</code>.</p>
+<p>This is not a bug in Swift or in JavaScriptKit. It is how the WebAssembly standard converts a JavaScript number.</p>
+<h2>Why you may not notice</h2>
+<p>Swift normally stops when a number gets too large. If you add 1 to the largest <code>Int</code>, the app crashes, and you know that something is wrong.</p>
+<p>Here, the number changes before your Swift code starts. Swift sees a normal <code>1</code>, does its work, and returns an answer that looks fine.</p>
+<p>Your tests may not find it. On your Mac, <code>Int</code> has 64 bits, so the test passes. In a browser, the test passes too, unless it uses a number above 2,147,483,647.</p>
+<h2>What to change</h2>
+<p><strong>1. Use <code>Int64</code> for numbers that can be large.</strong> <code>Int64</code> has 64 bits everywhere, including in a browser:</p>
+<pre tabindex="0"><code class="language-swift">@JS public func echo64(_ value: Int64) -&gt; Int64 {
+    value
+}</code></pre>
+<p>JavaScript sends it as a <code>BigInt</code>, its type for large whole numbers. You write one with an <code>n</code> at the end:</p>
+<pre tabindex="0"><code class="language-js">echo64(4294967297n) <span class="note">// returns 4294967297n</span>
+echo64(4294967297)  <span class="note">// throws a TypeError</span></code></pre>
+<p>If someone forgets the <code>n</code>, JavaScript throws an error, so the mistake is easy to see.</p>
+<p><strong>2. Check the numbers that should stay small.</strong> If you keep <code>Int</code>, test the value before you call Swift:</p>
+<pre tabindex="0"><code class="language-js">function checkInt(value) {
+  if (!Number.isInteger(value) || value &lt; -2147483648 || value &gt; 2147483647) {
+    throw new RangeError(`${value} does not fit in a Swift Int`)
+  }
+  return value
+}
+
+echo(checkInt(4294967297)) <span class="note">// throws a RangeError</span></code></pre>
+<p>I built a tool, <a href="https://github.com/ken0nek/swiftstitch">SwiftStitch</a>, that packages Swift code for the web and adds this check for you. The check has gaps. For example, it does not check an integer inside an enum or a dictionary yet. The tool lists the functions that it leaves unchecked.</p>
+<p><strong>3. Add one test with a large number.</strong> Run it on your Mac and in a browser, and compare the two answers. <code>4294967297</code> is a good choice, because a wrong answer is easy to recognize. It is 1.</p>
+<h2>Before you move your code</h2>
+<p>Your Swift code can stay the same when it moves from an iPhone to a browser. The size of <code>Int</code> does not, and neither the compiler nor the browser warns you.</p>
+<p>So search your code for <code>Int</code> before you move it. For each one that JavaScript can send, ask how large the number can get. If it can pass 2,147,483,647, change it to <code>Int64</code>.</p>
+<p>To try this yourself, follow <a href="https://swiftpackageindex.com/swiftwasm/JavaScriptKit/documentation/javascriptkit/setting-up-bridgejs">Setting up BridgeJS</a> in the JavaScriptKit documentation, add the <code>echo</code> function from this article, and call it with <code>4294967297</code>.</p>
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer>
+    <div class="wrap">
+        <p class="contact">
+            <span>ken (at) ken0nek.com</span>
+            <a href="https://www.linkedin.com/in/ken0nek/">LinkedIn</a>
+            <a href="https://github.com/ken0nek">GitHub</a>
+            <a href="/writing/feed.xml">Feed</a>
+        </p>
+        <p>© 2026 Ken Tominaga / AIMA</p>
+    </div>
+</footer>
+
+</body>
+</html>

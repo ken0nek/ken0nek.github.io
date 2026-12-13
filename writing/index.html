@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light dark">
+    <title>Writing — Ken Tominaga</title>
+    <meta name="description" content="Articles by Ken Tominaga. The number that arrived as 1: I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.">
+    <link rel="canonical" href="https://ken0nek.com/writing/">
+    <link rel="alternate" type="application/atom+xml" title="Ken Tominaga — Writing" href="/writing/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ken Tominaga">
+    <meta property="og:title" content="Writing — Ken Tominaga">
+    <meta property="og:description" content="Articles by Ken Tominaga. The number that arrived as 1: I called a Swift function from JavaScript and gave it the number 4294967297. Swift received 1. There was no error and no crash.">
+    <meta property="og:url" content="https://ken0nek.com/writing/">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131517" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Source Serif 4'; src: url(/assets/fonts/source-serif-4.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: 'Source Sans 3'; src: url(/assets/fonts/source-sans-3.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            color-scheme: light dark;
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --border: #d4d4d4;
+            --bg: #ffffff;
+            --accent: #2a5a8a;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Source Sans 3', -apple-system, 'Helvetica Neue', sans-serif;
+            --gutter: clamp(20px, 4vw, 56px);
+            --wide: 1280px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f1efeb;
+                --text-secondary: #bdbfc2;
+                --border: #3a3e43;
+                --bg: #131517;
+                --accent: #8fbbe8;
+            }
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font: 400 1.0625rem/1.6 var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        ::selection { background: var(--accent); color: var(--bg); }
+        :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+        h1, h2 { font-family: var(--serif); text-wrap: balance; }
+        p, li, td { text-wrap: pretty; }
+        code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+
+        .wrap { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
+
+        .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding-top: clamp(16px, 3vw, 36px); }
+        .top a { display: inline-flex; align-items: center; min-height: 44px; }
+        .top .name { font: 700 1.5rem/1.3 var(--serif); letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+        .top .name:hover { text-decoration: underline; }
+
+        h1 {
+            font-size: clamp(2.15rem, 5.4vw, 4.25rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em;
+            margin-block: clamp(26px, 4vw, 52px) clamp(24px, 3.4vw, 40px);
+        }
+        .date { color: var(--text-secondary); }
+
+        .list { list-style: none; padding-bottom: clamp(56px, 8vw, 104px); }
+        .list li { padding-top: 22px; border-top: 1px solid var(--border); }
+        .list h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin-top: 6px; }
+        .list h2 + p { margin-top: 12px; max-width: 32em; font-size: 1.1875rem; color: var(--text-secondary); }
+        .list code { color: var(--text); }
+
+        @media (min-width: 900px) {
+            .list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; }
+            .list h2 { margin-top: 0; }
+            .list .date { padding-top: 8px; }
+        }
+
+        footer { border-top: 1px solid var(--border); padding-block: 24px 40px; color: var(--text-secondary); font-size: 0.9375rem; }
+        .contact { display: flex; flex-wrap: wrap; gap: 0 22px; }
+        .contact a, .contact span { display: inline-flex; align-items: center; min-height: 44px; }
+    </style>
+</head>
+<body>
+
+<header class="wrap">
+    <nav class="top" aria-label="Site">
+        <a class="name" href="/">Ken Tominaga</a>
+    </nav>
+</header>
+
+<main class="wrap">
+    <h1>Writing</h1>
+    <ul class="list" role="list">
+        <li>
+            <p class="date"><time datetime="2026-12-12">December 12, 2026</time></p>
+            <div>
+                <h2><a href="/writing/the-number-that-arrived-as-1/">The number that arrived as 1</a></h2>
+                <p>I called a Swift function from JavaScript and gave it the number <code>4294967297</code>. Swift received <code>1</code>. There was no error and no crash.</p>
+            </div>
+        </li>
+    </ul>
+</main>
+
+<footer>
+    <div class="wrap">
+        <p class="contact">
+            <span>ken (at) ken0nek.com</span>
+            <a href="https://www.linkedin.com/in/ken0nek/">LinkedIn</a>
+            <a href="https://github.com/ken0nek">GitHub</a>
+            <a href="/writing/feed.xml">Feed</a>
+        </p>
+        <p>© 2026 Ken Tominaga / AIMA</p>
+    </div>
+</footer>
+
+</body>
+</html>
